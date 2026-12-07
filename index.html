@@ -112,22 +112,19 @@
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }
   .druckkarte > * { flex-shrink: 0; }
-  .druckkarte .kpf { font-size: 5pt; font-weight: 700; letter-spacing: .5px; color: #8b95ab; text-transform: uppercase; white-space: nowrap; padding-bottom: 1.2mm; border-bottom: 0.5px solid #d8e0f0; }
   .druckkarte .gross.klein { font-size: 10.5pt; line-height: 1.25; }
-  .druckkarte .gross { font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive; font-style: italic; font-size: 21pt; color: #0039a6; margin-top: 9mm; line-height: 1; }
+  .druckkarte .gross { font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive; font-style: italic; font-size: 21pt; color: #0039a6; margin-top: 3mm; line-height: 1; }
   .druckkarte .lat { font-size: 7pt; font-weight: 700; color: #d52b1e; margin-top: 1.5mm; }
   .druckkarte .strich { width: 12mm; height: 0; border-top: 1px solid #d52b1e; margin: 2mm auto; }
   .druckkarte .wort { font-size: 8pt; font-weight: 700; color: #1a2440; line-height: 1.2; }
   .druckkarte .de { font-size: 6pt; color: #5b6785; line-height: 1.2; margin-top: 0.8mm; }
-  .druckkarte .num { margin-top: auto; font-size: 5.5pt; color: #8b95ab; border-top: 0.5px solid #d8e0f0; padding-top: 1mm; position: relative; }
-  .druckkarte .num::before { content: ""; position: absolute; left: 25%; right: 25%; top: -2.8mm; height: 1.2px; background: linear-gradient(90deg, #0039a6, #d52b1e); }
 </style>
 </head>
 <body>
 <header>
   <div class="flagge"></div>
   <h1><span>Азбука 🇷🇺</span><button class="ep-knopf" id="epKnopf">EP<span class="null">0</span></button></h1>
-  <small>Русский алфавит · А · Б · В · …<br>Version 1.0.15</small>
+  <small>Русский алфавит · А · Б · В · …<br>Version 1.0.16</small>
 </header>
 
 <div class="wrap">
@@ -204,7 +201,7 @@
   <div class="modal">
     <h2>Impressum</h2>
     <p><b>Азбука · Das russische Alphabet · EP0</b></p>
-    <p>Eine private Lern-App für die Familie, Version 1.0.15, erstellt im Dezember 2026.</p>
+    <p>Eine private Lern-App für die Familie, Version 1.0.16, erstellt im Dezember 2026.</p>
     <p>Verantwortlich:<br>Katharina Schütz<br>Potsdam, Germany</p>
     <p>Methode: ARC(E)ANA-Lernmethode. Inhalt: das russische Alphabet mit 33 Buchstaben, deutschen Lautschrift-Umschriften, Ankerwörtern, Beispielwörtern, Zahlen und Fragewörtern.</p>
     <p>Hinweis: Diese App wurde mit Unterstützung von KI erstellt und sorgfältig geprüft. Beim Sprachlernen bitte immer auch eine Lehrperson oder Muttersprachlerin fragen.</p>
@@ -522,13 +519,12 @@ document.getElementById("htbKnopf").addEventListener("click", function(){
     html += '<div class="druckseite">' +
       '<div class="druckraster">';
     teil.forEach(function(k) {
-      html += '<div class="druckkarte"><div class="kpf">' + k.kpf + '</div>' +
+      html += '<div class="druckkarte">' +
         '<div class="gross' + (k.klein ? ' klein' : '') + '">' + k.z + '</div>' +
         '<div class="lat">' + k.lat + '</div>' +
         '<div class="strich"></div>' +
         '<div class="wort">' + k.wort + '</div>' +
-        '<div class="de">' + k.de + '</div>' +
-        '<div class="num">Karte ' + (n + 1) + '</div></div>';
+        '<div class="de">' + k.de + '</div></div>';
       n++;
     });
     while (teil.length < 20) { html += '<div class="druckkarte"></div>'; teil.push(null); }
