@@ -105,16 +105,9 @@
     .druckseite { page-break-after: always; }
     .druckseite:last-child { page-break-after: auto; }
   }
-  .druckkopf {
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid #0039a6; padding-bottom: 1px; margin-bottom: 2px;
-    height: 5mm; overflow: hidden;
-  }
-  .druckkopf .titel { font-size: 10pt; font-weight: 800; color: #0039a6; }
-  .druckkopf .thema { font-size: 7.5pt; color: #5b6785; text-align: right; line-height: 1.2; }
   .druckraster { display: grid; grid-template-columns: repeat(5, 33mm); gap: 0.8mm 1.2mm; }
   .druckkarte {
-    width: 33mm; height: 59mm; padding: 2mm 2mm 2mm;
+    width: 33mm; height: 58mm; padding: 2mm 2mm 2mm;
     border: 1px dashed #b8c4de; border-radius: 1.5mm;
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }
@@ -134,7 +127,7 @@
 <header>
   <div class="flagge"></div>
   <h1><span>Азбука 🇷🇺</span><button class="ep-knopf" id="epKnopf">EP<span class="null">0</span></button></h1>
-  <small>Русский алфавит · А · Б · В · …<br>Version 1.0.14</small>
+  <small>Русский алфавит · А · Б · В · …<br>Version 1.0.15</small>
 </header>
 
 <div class="wrap">
@@ -211,7 +204,7 @@
   <div class="modal">
     <h2>Impressum</h2>
     <p><b>Азбука · Das russische Alphabet · EP0</b></p>
-    <p>Eine private Lern-App für die Familie, Version 1.0.14, erstellt im Dezember 2026.</p>
+    <p>Eine private Lern-App für die Familie, Version 1.0.15, erstellt im Dezember 2026.</p>
     <p>Verantwortlich:<br>Katharina Schütz<br>Potsdam, Germany</p>
     <p>Methode: ARC(E)ANA-Lernmethode. Inhalt: das russische Alphabet mit 33 Buchstaben, deutschen Lautschrift-Umschriften, Ankerwörtern, Beispielwörtern, Zahlen und Fragewörtern.</p>
     <p>Hinweis: Diese App wurde mit Unterstützung von KI erstellt und sorgfältig geprüft. Beim Sprachlernen bitte immer auch eine Lehrperson oder Muttersprachlerin fragen.</p>
@@ -526,9 +519,7 @@ document.getElementById("htbKnopf").addEventListener("click", function(){
   var html = "", n = 0, gesamt = karten.length;
   for (var i = 0; i < gesamt; i += 20) {
     var teil = karten.slice(i, i + 20);
-    html += '<div class="druckseite"><div class="druckkopf">' +
-      '<div class="titel">Азбука · Russisches Alphabet</div>' +
-      '<div class="thema">🇷🇺 Karten ' + (i + 1) + '–' + (i + teil.length) + ' von ' + gesamt + '</div></div>' +
+    html += '<div class="druckseite">' +
       '<div class="druckraster">';
     teil.forEach(function(k) {
       html += '<div class="druckkarte"><div class="kpf">' + k.kpf + '</div>' +
